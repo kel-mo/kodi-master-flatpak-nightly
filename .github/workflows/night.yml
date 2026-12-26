@@ -26,7 +26,7 @@ jobs:
       fail-fast: false
       matrix:
         runner: [ubuntu-26.04, ubuntu-26.04-arm]
-    uses: kel-mo/kodi-piers-flatpak-nightly/.github/workflows/nightly.yml@master-nightly
+    uses: kel-mo/kodi-piers-flatpak-nightly/.github/workflows/nightly.yml@main
     with:
       repository: kel-mo/tv.kodi.Kodi
       branch: xbmc-master
@@ -35,4 +35,4 @@ jobs:
       pr: ${{ inputs.pr }}
       runner: ${{ matrix.runner }}
       tools_repository: kel-mo/kodi-piers-flatpak-nightly
-      tools_ref: master-nightly
+      tools_ref: main
