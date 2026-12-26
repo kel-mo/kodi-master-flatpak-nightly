@@ -1,0 +1,38 @@
+name: Nightly Kodi master
+run-name: ${{ inputs.pr && format('Kodi master with xbmc#{0}', inputs.pr) || 'Kodi master' }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      pr:
+        description: Number of an open xbmc PR to merge into master (empty = master itself)
+        type: string
+        default: ''
+  schedule:
+    # daily, off the hour; GitHub often starts scheduled runs hours late
+    - cron: '37 14 * * *'
+
+permissions:
+  contents: read
+
+# a PR doesn't wait for the night, or for another PR
+concurrency:
+  group: nightly-${{ inputs.pr }}
+  cancel-in-progress: false
+
+jobs:
+  nightly:
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [ubuntu-26.04, ubuntu-26.04-arm]
+    uses: kel-mo/kodi-piers-flatpak-nightly/.github/workflows/nightly.yml@master-nightly
+    with:
+      repository: kel-mo/tv.kodi.Kodi
+      branch: xbmc-master
+      kodi_branch: master
+      make_target: build-dev
+      pr: ${{ inputs.pr }}
+      runner: ${{ matrix.runner }}
+      tools_repository: kel-mo/kodi-piers-flatpak-nightly
+      tools_ref: master-nightly
